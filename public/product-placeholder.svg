@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="18" fill="#F1F5F9"/>
+  <path d="M104 148 200 102l96 46v112l-96 46-96-46V148Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M104 148 200 194l96-46M200 194v112" stroke="#94A3B8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M152 125 248 171v42l-48-23v40l-48-23v-82Z" fill="#CBD5E1"/>
+  <text x="200" y="344" text-anchor="middle" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2">NO IMAGE</text>
+</svg>

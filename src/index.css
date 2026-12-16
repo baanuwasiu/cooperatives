@@ -1,0 +1,429 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand colors - kept for buttons and specific elements */
+    --brand-primary: 133 97% 23%; /* #027502 in HSL */
+    --brand-secondary: 162 69% 43%; /* #23ba8e in HSL */
+    
+    /* Natural color palette */
+    --background: 120 10% 98%; /* NCSP warm off-white */
+    --foreground: 0 0% 8%; /* Almost black */
+
+    --card: 0 0% 100%; /* Pure white */
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: var(--brand-primary); /* Keep green for buttons */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 18% 94%; /* Pale sage */
+    --secondary-foreground: 158 30% 25%;
+
+    --muted: 140 10% 95%; /* Soft sage neutral */
+    --muted-foreground: 155 8% 40%;
+
+    --accent: 0 0% 94%; /* Slightly darker gray */
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 12% 88%; /* NCSP sage border */
+    --input: 140 12% 88%;
+    --ring: var(--brand-primary); /* Keep green for focus rings */
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 0 0% 98%; /* Very light gray */
+    --sidebar-foreground: 0 0% 20%; /* Dark gray */
+    --sidebar-primary: var(--brand-primary);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 94%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 88%;
+    --sidebar-ring: var(--brand-primary);
+
+    /* NCSP shell theme (deep green nav, gold accents) */
+    --nav: 158 32% 15%;
+    --nav-foreground: 140 12% 92%;
+    --nav-hover: 158 26% 22%;
+    --nav-active: 158 26% 25%;
+    --nav-active-foreground: 140 20% 97%;
+    --nav-border: 158 20% 28%;
+
+    /* Sidebar-only natural white palette: warm white, charcoal text and soft sage states. */
+    --sidebar-natural: 45 20% 98%;
+    --sidebar-natural-foreground: 0 0% 0%;
+    --sidebar-natural-hover: 90 12% 93%;
+    --sidebar-natural-active: 96 20% 88%;
+    --sidebar-natural-active-foreground: 0 0% 0%;
+    --sidebar-natural-border: 90 10% 88%;
+
+    --header: 158 32% 15%;
+    --header-foreground: 140 12% 94%;
+
+    --indicator: 41 55% 50%;
+    --indicator-foreground: 40 35% 12%;
+    --gold: 41 55% 50%;
+
+    --table-head: 158 32% 15%;
+    --table-head-foreground: 140 12% 94%;
+  }
+
+
+  .dark {
+    --brand-primary: 133 97% 23%; /* #027502 */
+    --brand-secondary: 162 69% 43%; /* #23ba8e */
+
+    --background: 0 0% 8%; /* Dark background */
+    --foreground: 0 0% 95%; /* Light text */
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: var(--brand-primary);
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%; /* Dark gray */
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: var(--brand-primary);
+
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: var(--brand-primary);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: var(--brand-primary);
+
+    --nav: 158 30% 12%;
+    --nav-foreground: 140 12% 92%;
+    --nav-hover: 158 24% 19%;
+    --nav-active: 158 24% 22%;
+    --nav-active-foreground: 140 20% 97%;
+    --nav-border: 158 18% 24%;
+
+    --header: 158 30% 12%;
+    --header-foreground: 140 12% 94%;
+
+    --indicator: 41 58% 56%;
+    --indicator-foreground: 40 35% 12%;
+
+    --table-head: 158 30% 12%;
+    --table-head-foreground: 140 12% 94%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 90%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+}
+
+/* Page title treatment */
+.page-title {
+  @apply text-3xl font-semibold tracking-tight text-foreground;
+}
+
+/* NCSP look: serif display headings in the admin shell */
+.admin-shell h1,
+.admin-shell h2,
+.admin-shell h3 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* Staff page titles must not inherit accent colours from individual pages.
+   Dark-header titles opt out via text-nav-foreground. */
+.admin-shell h1:not(.text-nav-foreground) {
+  color: hsl(var(--foreground));
+}
+
+
+
+/* Custom animations for the landing page */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out forwards;
+}
+
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Print scope: only the report card is printed */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body * { visibility: hidden !important; }
+  #report-print-area, #report-print-area * { visibility: visible !important; }
+  #report-print-area {
+    position: absolute !important;
+    left: 0; top: 0; right: 0;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print { display: none !important; }
+}
+
+/* ============================================================
+   Mobile-app motion layer (Member portal + Shop portal)
+   ============================================================ */
+
+@keyframes app-page-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.995); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes app-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes app-pop {
+  0%   { opacity: 0; transform: scale(0.85); }
+  60%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes app-slide-up-lg {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes app-shimmer {
+  0%   { background-position: -140% 0; }
+  100% { background-position: 240% 0; }
+}
+
+@keyframes app-nav-dot {
+  from { opacity: 0; transform: translateY(4px) scale(0.4); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.app-page {
+  animation: app-page-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered entrance: apply .app-stagger on a container */
+.app-stagger > * {
+  animation: app-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.app-stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.app-stagger > *:nth-child(2) { animation-delay: 0.07s; }
+.app-stagger > *:nth-child(3) { animation-delay: 0.11s; }
+.app-stagger > *:nth-child(4) { animation-delay: 0.15s; }
+.app-stagger > *:nth-child(5) { animation-delay: 0.19s; }
+.app-stagger > *:nth-child(6) { animation-delay: 0.23s; }
+.app-stagger > *:nth-child(7) { animation-delay: 0.27s; }
+.app-stagger > *:nth-child(8) { animation-delay: 0.31s; }
+.app-stagger > *:nth-child(n + 9) { animation-delay: 0.35s; }
+
+.app-rise { animation: app-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.app-pop  { animation: app-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.app-sheet-in { animation: app-slide-up-lg 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Tactile press feedback, like native mobile buttons */
+.app-press {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.app-press:active { transform: scale(0.96); }
+
+.app-card-press {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-card-press:active { transform: scale(0.975); }
+@media (hover: hover) {
+  .app-card-press:hover { transform: translateY(-2px); }
+}
+
+/* Balance shimmer sweep on gradient hero cards */
+.app-shimmer { position: relative; overflow: hidden; }
+.app-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    hsl(0 0% 100% / 0.16) 45%,
+    hsl(0 0% 100% / 0.28) 50%,
+    hsl(0 0% 100% / 0.16) 55%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: app-shimmer 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Bottom-nav active indicator */
+.app-nav-dot { animation: app-nav-dot 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-page,
+  .app-stagger > *,
+  .app-rise,
+  .app-pop,
+  .app-sheet-in,
+  .app-nav-dot,
+  .app-shimmer::after {
+    animation: none !important;
+  }
+  .app-press:active,
+  .app-card-press:active,
+  .app-card-press:hover { transform: none; }
+}
+
+
+/* Mobile readability: the desktop shell uses 90% root sizing for density.
+   On phones that compounds with text-[9px]/[10px] labels, making the member
+   portal uncomfortably small. Restore a comfortable mobile base and lift the
+   smallest labels. Desktop sizing is unchanged. */
+@media (max-width: 767px) {
+  html {
+    font-size: 106.25%;
+  }
+
+  .member-portal .text-\[9px\] {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .member-portal .text-\[10px\] {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .member-portal .text-\[11px\] {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+}
+
+
+/* Sign-in form over the landing-page photograph */
+.auth-dark label {
+  color: hsl(0 0% 98%);
+}
+
+.auth-dark input {
+  background: hsl(0 0% 100% / 0.96);
+  color: hsl(0 0% 8%);
+  border-color: hsl(0 0% 100% / 0.25);
+}
+
+.auth-dark input::placeholder {
+  color: hsl(0 0% 35%);
+}
+
+.auth-dark .text-muted-foreground {
+  color: hsl(0 0% 100% / 0.62);
+}
+
+.auth-dark .text-primary {
+  color: hsl(140 60% 72%);
+}
+
+.auth-dark .border-t {
+  border-color: hsl(0 0% 100% / 0.16);
+}
+
+/* Swipeable horizontal rails without a visible scrollbar. */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Natural sidebar: scoped so the rest of the navigation/header palette is unchanged. */
+.sidebar-natural {
+  --nav: var(--sidebar-natural);
+  --nav-foreground: var(--sidebar-natural-foreground);
+  --nav-hover: var(--sidebar-natural-hover);
+  --nav-active: var(--sidebar-natural-active);
+  --nav-active-foreground: var(--sidebar-natural-active-foreground);
+  --nav-border: var(--sidebar-natural-border);
+  --indicator: 105 28% 30%;
+  --indicator-foreground: 0 0% 100%;
+}
+
+
+/* NCSP Finance-style green/gold rule at the top of the staff header. */
+.gov-rule {
+  background-image: linear-gradient(
+    90deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--primary)) 45%,
+    hsl(var(--gold, 41 55% 50%)) 45%,
+    hsl(var(--gold, 41 55% 50%)) 100%
+  );
+}

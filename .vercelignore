@@ -1,0 +1,6 @@
+node_modules
+dist
+.tmp
+.vercel
+*.log
+demo-check-*.png
