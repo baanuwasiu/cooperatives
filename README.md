@@ -50,6 +50,18 @@ demo
 The main landing page at `/` is the member login. The staff portal is at
 `/staff/login`.
 
+### Lifecycle test profiles
+
+| Flow | Staff ID | How to use it |
+|---|---|---|
+| New member registration | `3102` | Pending application in **Registration Requests**. Approve it as an administrator, then sign in with `3102` / `Member2026`. |
+| Fresh public registration | any unused 4-digit ID, e.g. `3103` | Use **Sign Up** → **New member**. The new application appears in the staff registration queue. |
+| Migrated member reactivation | `3101` | Use **Verify Your Identity** on the member login. The registered telephone is `08034567892`. Set a new password to complete onboarding. |
+| Returning members | `1111`, `1112` | Already active; sign in with password `demo`. |
+
+The public purchase tracking code `DP-2026-000001` is already trackable. New orders
+placed from the shop generate their own `DP-YYYY-NNNNNN` code.
+
 ## What is live in the offline demo
 
 - Member and staff login.
@@ -58,18 +70,23 @@ The main landing page at `/` is the member login. The staff portal is at
 - Global search and account statement views derived from the exported journal lines.
 - General **Feedback**: submit as a member or staff user, then sign in as Super Admin
   and review, reply, and change status.
-- **Market Survey**: active members can submit or update their two-question response;
-  the Super Admin can see the responses, demand summary, location breakdown and CSV
-  export.
+- **Market Survey**: active members can submit or update their buying and vendor
+  response; the Super Admin can see the responses, demand summary, vendor interest,
+  location breakdown and CSV export.
+- New member registration submission and administrator approval.
+- Migrated-member reactivation through Staff ID and telephone verification.
+- Public shop orders and per-order tracking codes, plus payment-evidence submission.
 - Generic edits that use the shared data tables, such as settings and role changes.
 - Local image uploads (stored as data URLs in the browser).
 
 ## What is read-only
 
 The Django business services are not running. Financial posting workflows therefore do
-not execute; for example, approvals, journal posting, dividend reserve/allocation, loan
-disbursement, payment settlement and stock receipt actions will show a read-only notice.
-The data is a snapshot, not a live demonstration of those accounting workflows.
+not execute; for example, loan approvals, journal posting, dividend reserve/allocation,
+disbursement, payment settlement and stock receipt actions will show a message saying
+the action is not available. Registration review, reactivation and public shop ordering
+are handled by the browser mock API. The data is a snapshot, not a live demonstration of
+the accounting workflows.
 
 This is intentional: reproducing every backend financial rule in the browser would make
 the demo a second backend and could produce misleading accounting data.
@@ -83,9 +100,10 @@ the demo a second backend and could produce misleading accounting data.
 - `src/shared/assets/images/cmsmcs_logo.png` — neutral Cooperative Limited logo
   placeholder. Replace this file with the final cooperative logo when available.
 
-The snapshot preserves the current database state. In particular, the current exported
-database has no general feedback records and one Market Survey response. You can submit
-new feedback and survey responses live in the demo.
+The snapshot preserves the exported database state plus the lifecycle test profiles
+above. In particular, the current exported database has no general feedback records and
+one Market Survey response. You can submit new feedback and survey responses live in the
+demo.
 
 ## Reset the demo
 

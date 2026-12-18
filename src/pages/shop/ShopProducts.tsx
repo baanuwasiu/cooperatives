@@ -479,7 +479,7 @@ export default function ShopProducts() {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                placeholder="you@example.com"
+                placeholder="you@email.com"
               />
             </div>
             <div>

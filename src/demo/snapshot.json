@@ -1,8 +1,7 @@
 {
-  "version": 1,
-  "exported_at": "2026-12-16",
+  "version": 3,
+  "exported_at": "2026-12-18",
   "cooperative_name": "Cooperative Limited",
-  "demo_password": "demo",
   "users": [
     {
       "id": 21,
@@ -26,7 +25,7 @@
     },
     {
       "id": 7,
-      "username": "1000@cooperative.local",
+      "username": "1000@cooperative.ng",
       "email": "baanuwasiu@gmail.com",
       "first_name": "",
       "last_name": "",
@@ -39,8 +38,8 @@
     },
     {
       "id": 12,
-      "username": "1111@cooperative.local",
-      "email": "1111@cooperative.local",
+      "username": "1111@cooperative.ng",
+      "email": "1111@cooperative.ng",
       "first_name": "Member 1111",
       "last_name": "",
       "is_staff": false,
@@ -51,8 +50,8 @@
     },
     {
       "id": 13,
-      "username": "1112@cooperative.local",
-      "email": "1112@cooperative.local",
+      "username": "1112@cooperative.ng",
+      "email": "1112@cooperative.ng",
       "first_name": "Member 1112",
       "last_name": "",
       "is_staff": false,
@@ -63,7 +62,7 @@
     },
     {
       "id": 4,
-      "username": "1221@cooperative.local",
+      "username": "1221@cooperative.ng",
       "email": "ibrogana07@gmail.com",
       "first_name": "",
       "last_name": "",
@@ -76,7 +75,7 @@
     },
     {
       "id": 3,
-      "username": "1234@cooperative.local",
+      "username": "1234@cooperative.ng",
       "email": "fatimabaanu5555@gmail.com",
       "first_name": "",
       "last_name": "",
@@ -89,7 +88,7 @@
     },
     {
       "id": 14,
-      "username": "2500@cooperative.local",
+      "username": "2500@cooperative.ng",
       "email": "muizbaanu@gmail.com",
       "first_name": "",
       "last_name": "",
@@ -118,6 +117,19 @@
       "is_staff": false,
       "is_superuser": false,
       "groups": []
+    },
+    {
+      "id": 22,
+      "username": "3101@cooperative.ng",
+      "email": "3101@cooperative.ng",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_superuser": false,
+      "groups": [
+        "member"
+      ],
+      "password": "0f99a4dbfe914a1ebdd2698c396ef948!9"
     }
   ],
   "tables": {
@@ -343,6 +355,43 @@
         "surname": "Wasiu",
         "updated_at": "2026-12-02T12:55:12.472311+01:00",
         "user_id": 7
+      },
+      {
+        "id": "ed5337e3-b75c-5436-9d98-e883e212c1c3",
+        "address": null,
+        "bank_account_name": null,
+        "bank_account_no": null,
+        "bank_name": null,
+        "claim_failed_attempts": 0,
+        "claim_locked_until": null,
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "date_employed": null,
+        "date_joined": "2026-12-18T09:04:12+01:00",
+        "department": null,
+        "designation": null,
+        "dob": null,
+        "email": "samuel.adewale@gmail.com",
+        "gender": "Male",
+        "is_seeded": true,
+        "location": "Oyo",
+        "monthly_savings": "15000.00",
+        "next_of_kin_name": "Ada Adewale",
+        "next_of_kin_phone": "08034567893",
+        "next_of_kin_relationship": "Spouse",
+        "notes": "Brought forward from the previous system; awaiting first-login reactivation.",
+        "other_names": "Samuel",
+        "phone": "08034567892",
+        "phone_e164": "08034567892",
+        "photo_url": null,
+        "profile_completed_at": null,
+        "staff_id": "3101",
+        "status": "Migrated",
+        "target_savings_tranche1": "5000.00",
+        "target_savings_tranche2": "0.00",
+        "target_savings_date": "2027-12-31",
+        "surname": "Adewale",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "user_id": 22
       }
     ],
     "user_roles": [
@@ -359,7 +408,7 @@
       },
       {
         "id": "348a3448-fccf-485f-8c4b-afb84cf0c257",
-        "username": "1000@cooperative.local",
+        "username": "1000@cooperative.ng",
         "user_email": "baanuwasiu@gmail.com",
         "user_first_name": "",
         "user_last_name": "",
@@ -370,7 +419,7 @@
       },
       {
         "id": "3ba0a775-0cfc-4d9e-aeb2-9b19d07bde84",
-        "username": "1221@cooperative.local",
+        "username": "1221@cooperative.ng",
         "user_email": "ibrogana07@gmail.com",
         "user_first_name": "",
         "user_last_name": "",
@@ -381,7 +430,7 @@
       },
       {
         "id": "79b4c02e-9d8a-4fcb-ac64-d7ea119a66f1",
-        "username": "1234@cooperative.local",
+        "username": "1234@cooperative.ng",
         "user_email": "fatimabaanu5555@gmail.com",
         "user_first_name": "",
         "user_last_name": "",
@@ -392,7 +441,7 @@
       },
       {
         "id": "52ffa935-f9ff-49bc-9cd8-1d7f75043bff",
-        "username": "1234@cooperative.local",
+        "username": "1234@cooperative.ng",
         "user_email": "fatimabaanu5555@gmail.com",
         "user_first_name": "",
         "user_last_name": "",
@@ -403,7 +452,7 @@
       },
       {
         "id": "93315853-50e0-43c5-8df8-5174e7250b37",
-        "username": "1221@cooperative.local",
+        "username": "1221@cooperative.ng",
         "user_email": "ibrogana07@gmail.com",
         "user_first_name": "",
         "user_last_name": "",
@@ -414,8 +463,8 @@
       },
       {
         "id": "f246c5a2-fdfc-4afc-8cc1-82067097d1e7",
-        "username": "1111@cooperative.local",
-        "user_email": "1111@cooperative.local",
+        "username": "1111@cooperative.ng",
+        "user_email": "1111@cooperative.ng",
         "user_first_name": "Member 1111",
         "user_last_name": "",
         "expires_at": null,
@@ -425,8 +474,8 @@
       },
       {
         "id": "10e7d57c-a697-4a52-941c-d0ac33eb6573",
-        "username": "1112@cooperative.local",
-        "user_email": "1112@cooperative.local",
+        "username": "1112@cooperative.ng",
+        "user_email": "1112@cooperative.ng",
         "user_first_name": "Member 1112",
         "user_last_name": "",
         "expires_at": null,
@@ -436,7 +485,7 @@
       },
       {
         "id": "00226713-9bdb-45c3-9c78-ec39eac77468",
-        "username": "1000@cooperative.local",
+        "username": "1000@cooperative.ng",
         "user_email": "baanuwasiu@gmail.com",
         "user_first_name": "",
         "user_last_name": "",
@@ -444,6 +493,17 @@
         "granted_at": null,
         "role": "member",
         "user_id": 7
+      },
+      {
+        "id": "33f728e4-fa03-5f1c-88bb-df6f8c45ccd7",
+        "username": "3101@cooperative.ng",
+        "user_email": "3101@cooperative.ng",
+        "user_first_name": "",
+        "user_last_name": "",
+        "expires_at": null,
+        "granted_at": "2026-12-18T09:04:12+01:00",
+        "role": "member",
+        "user_id": 22
       }
     ],
     "deduction_instructions": [
@@ -1593,6 +1653,96 @@
         "updated_at": "2026-12-15T15:10:16.955591+01:00",
         "member_id": null,
         "subcategory_id": "0ffc2a02-51dc-468f-b2e3-bd6c6a488149"
+      },
+      {
+        "id": "37d9c4da-ea61-5806-9275-e9838b109c85",
+        "code": "1013101",
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "description": null,
+        "is_active": true,
+        "is_control": false,
+        "is_system": true,
+        "linked_ledger_type": "regular_loans",
+        "name": "Samuel Adewale — Regular Loans",
+        "opening_balance": "0.00",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "member_id": "ed5337e3-b75c-5436-9d98-e883e212c1c3",
+        "subcategory_id": "bea12db7-67e0-43a7-8aae-ce26b3ad1eab"
+      },
+      {
+        "id": "0f978513-7d61-54dc-ac44-313ebf38379b",
+        "code": "1023101",
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "description": null,
+        "is_active": true,
+        "is_control": false,
+        "is_system": true,
+        "linked_ledger_type": "special_loans",
+        "name": "Samuel Adewale — Special Loans",
+        "opening_balance": "0.00",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "member_id": "ed5337e3-b75c-5436-9d98-e883e212c1c3",
+        "subcategory_id": "4ec30ea4-11be-408b-a153-3e8b7db5b2fe"
+      },
+      {
+        "id": "17116f60-14c3-5cec-b841-22402e548bbb",
+        "code": "1033101",
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "description": null,
+        "is_active": true,
+        "is_control": false,
+        "is_system": true,
+        "linked_ledger_type": "ram_loans",
+        "name": "Samuel Adewale — Ram Loans",
+        "opening_balance": "0.00",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "member_id": "ed5337e3-b75c-5436-9d98-e883e212c1c3",
+        "subcategory_id": "0570039b-8dc7-4c2a-9c40-ec7e7cfa25f4"
+      },
+      {
+        "id": "f201c039-2825-55c5-bfd8-ffd4c466a4a8",
+        "code": "1053101",
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "description": null,
+        "is_active": true,
+        "is_control": false,
+        "is_system": true,
+        "linked_ledger_type": "credit_sales",
+        "name": "Samuel Adewale — Credit Purchase",
+        "opening_balance": "0.00",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "member_id": "ed5337e3-b75c-5436-9d98-e883e212c1c3",
+        "subcategory_id": "3f1f6566-d1c6-4ae6-bd78-9922a5f23603"
+      },
+      {
+        "id": "40174cc5-5ea4-5706-af2a-3b04d42bea77",
+        "code": "2013101",
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "description": null,
+        "is_active": true,
+        "is_control": false,
+        "is_system": true,
+        "linked_ledger_type": "monthly_savings",
+        "name": "Samuel Adewale — Monthly Savings",
+        "opening_balance": "150000.00",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "member_id": "ed5337e3-b75c-5436-9d98-e883e212c1c3",
+        "subcategory_id": "2ce7bf7f-a8cb-49eb-bdc3-c1c33666aa1f"
+      },
+      {
+        "id": "e0201fff-799f-5d55-afb5-45ff5b057faa",
+        "code": "2023101",
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "description": null,
+        "is_active": true,
+        "is_control": false,
+        "is_system": true,
+        "linked_ledger_type": "target_savings",
+        "name": "Samuel Adewale — Target Savings",
+        "opening_balance": "40000.00",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "member_id": "ed5337e3-b75c-5436-9d98-e883e212c1c3",
+        "subcategory_id": "1d987147-0888-422e-a954-02b68547659b"
       }
     ],
     "ledger_type_map": [
@@ -1740,11 +1890,11 @@
         "organisation_full_name": "Cooperative Limited",
         "organisation_name": "Cooperative Limited",
         "sales_phone": "08031560865",
-        "sales_email": "sales@cooperative.example",
+        "sales_email": "sales@cooperative.ng",
         "loans_phone": "08028321990",
-        "loans_email": "loans@cooperative.example",
+        "loans_email": "loans@cooperative.ng",
         "admin_phone": "08072978792",
-        "admin_email": "admin@cooperative.example",
+        "admin_email": "admin@cooperative.ng",
         "period_locked_until": null,
         "public_shopping_enabled": true,
         "receiving_account_name": "Cooperative Limited",
@@ -2608,7 +2758,7 @@
         "rejection_reason": null,
         "reverses_entry": null,
         "reversed_by_entry": "2a12fa83-637b-428c-a48e-6ae94a2f64b7",
-        "notes": "2 committed item(s); pickup ID CS-2026-000005\nReversed by 1221@cooperative.local on 2026-12-03: Items broken",
+        "notes": "2 committed item(s); pickup ID CS-2026-000005\nReversed by 1221@cooperative.ng on 2026-12-03: Items broken",
         "created_at": "2026-12-03T14:35:16.098808+01:00",
         "updated_at": "2026-12-03T14:39:25.919766+01:00"
       },
@@ -3643,7 +3793,7 @@
         "rejection_reason": null,
         "reverses_entry": null,
         "reversed_by_entry": null,
-        "notes": "Payment confirmed by 1221@cooperative.local.",
+        "notes": "Payment confirmed by 1221@cooperative.ng.",
         "created_at": "2026-11-30T17:24:55.730994+01:00",
         "updated_at": "2026-11-30T17:24:55.731055+01:00"
       },
@@ -3832,7 +3982,7 @@
         "rejection_reason": null,
         "reverses_entry": null,
         "reversed_by_entry": "b54b6904-40ff-446e-a736-347028560de7",
-        "notes": "Reversed by 1221@cooperative.local on 2026-11-29: Reversed by ibrogana07@gmail.com.",
+        "notes": "Reversed by 1221@cooperative.ng on 2026-11-29: Reversed by ibrogana07@gmail.com.",
         "created_at": "2026-11-29T14:25:40.420225+01:00",
         "updated_at": "2026-11-29T15:17:44.745695+01:00"
       },
@@ -3903,7 +4053,7 @@
         "id": "9200d326-36bd-467e-aa05-f90844d21283",
         "entry_no": "DEP-2026-0001",
         "entry_date": "2026-11-29",
-        "narration": "Direct deposit — Wasiu Baanu (1000) · purpose: Monthly Savings — Into my savings account · stated as monthly-savings · deposited 2026-11-29 · ref TRF-Demo · via Jaiz Bank",
+        "narration": "Direct deposit — Wasiu Baanu (1000) · purpose: Monthly Savings — Into my savings account · stated as monthly-savings · deposited 2026-11-29 · ref TRF-20261129-0417 · via Jaiz Bank",
         "status": "Posted",
         "source": "deposit",
         "source_ref": "8bd4c30e-38fb-4e47-9dc0-f7f75eb15e8d",
@@ -3946,7 +4096,7 @@
         "rejection_reason": null,
         "reverses_entry": null,
         "reversed_by_entry": null,
-        "notes": "TRF-Demo",
+        "notes": "TRF-20261129-0417",
         "created_at": "2026-11-29T03:11:50.113278+01:00",
         "updated_at": "2026-11-29T03:12:44.327752+01:00"
       },
@@ -6577,6 +6727,59 @@
     ],
     "requests": [
       {
+        "id": "325d9156-4f5a-5835-a11d-58c0805e1151",
+        "payment_status": null,
+        "payment_no": null,
+        "amount": null,
+        "created_at": "2026-12-18T09:04:12+01:00",
+        "kind": "Registration",
+        "payload": {
+          "staffId": "3102",
+          "fullName": "Daniel Okafor",
+          "surname": "Okafor",
+          "otherNames": "Daniel",
+          "email": "daniel.okafor@gmail.com",
+          "loginEmail": "3102@cooperative.ng",
+          "password": "Member2026",
+          "phone": "08034567890",
+          "gender": "Male",
+          "location": "Ibadan",
+          "imageUrl": "/media/uploads/member-photos/2026/11/f86ac8584f3648998a392b0060628883.jpg",
+          "savingsTranche": {
+            "tranche1": {
+              "enabled": true,
+              "amount": 25000
+            },
+            "tranche2": {
+              "enabled": false,
+              "amount": 0
+            },
+            "targetSavings": {
+              "enabled": true,
+              "targetDate": "2027-12-31",
+              "tranche1Amount": 5000,
+              "tranche2Amount": 0
+            }
+          },
+          "nextOfKin": {
+            "name": "Ngozi Okafor",
+            "relationship": "Spouse",
+            "phone": "08034567891",
+            "email": ""
+          },
+          "membershipFeePaid": true,
+          "paymentReference": "COOP-3102"
+        },
+        "reference": "REG-2026-000006",
+        "reviewed_at": null,
+        "reviewer_notes": null,
+        "status": "Pending",
+        "updated_at": "2026-12-18T09:04:12+01:00",
+        "member_id": null,
+        "reviewed_by": null,
+        "submitted_by": null
+      },
+      {
         "id": "89b47890-34b0-44ce-9cc3-01099c84eaff",
         "payment_status": null,
         "payment_no": null,
@@ -6670,11 +6873,11 @@
           "requestedAt": "2026-12-14T12:49:07.043Z",
           "source": "admin-assist",
           "resetAt": "2026-12-14T12:49:07.448508+00:00",
-          "resetBy": "1221@cooperative.local"
+          "resetBy": "1221@cooperative.ng"
         },
         "reference": "PR-2026-000001",
         "reviewed_at": "2026-12-14T13:49:07.448547+01:00",
-        "reviewer_notes": "Password reset by 1221@cooperative.local. Share the new password with the member securely.",
+        "reviewer_notes": "Password reset by 1221@cooperative.ng. Share the new password with the member securely.",
         "status": "Approved",
         "updated_at": "2026-12-14T13:49:07.448658+01:00",
         "member_id": "95b699fb-3ed8-4117-8554-6c0265dae7ee",
@@ -6736,7 +6939,7 @@
         },
         "reference": "SR-2026-000002",
         "reviewed_at": "2026-12-14T14:07:31.967663+01:00",
-        "reviewer_notes": "Approved by 1221@cooperative.local. Deduction mandate ₦60,000.00 -> ₦100,000.00.",
+        "reviewer_notes": "Approved by 1221@cooperative.ng. Deduction mandate ₦60,000.00 -> ₦100,000.00.",
         "status": "Approved",
         "updated_at": "2026-12-14T14:07:31.967769+01:00",
         "member_id": "b5c4cfd0-ada2-467a-8c57-1630a2034948",
@@ -6788,7 +6991,7 @@
           "amount": 100000,
           "purpose": "Monthly Savings",
           "depositTo": "monthly-savings",
-          "bankReference": "TRSFAKE",
+          "bankReference": "TRF-20261128-0093",
           "bankName": "Jaiz Bank"
         },
         "reference": "DD-2026-000003",
@@ -7137,7 +7340,7 @@
           "salesProfit": "25000.00",
           "reversal": {
             "at": "2026-12-03T13:39:25.923154+00:00",
-            "by": "1221@cooperative.local",
+            "by": "1221@cooperative.ng",
             "reason": "Items broken",
             "journalActions": [
               {
@@ -7150,7 +7353,7 @@
         },
         "reference": "CS-2026-000005",
         "reviewed_at": "2026-12-03T14:35:16.104826+01:00",
-        "reviewer_notes": "Reversed by 1221@cooperative.local: Items broken",
+        "reviewer_notes": "Reversed by 1221@cooperative.ng: Items broken",
         "status": "Cancelled",
         "updated_at": "2026-12-03T14:39:25.923232+01:00",
         "member_id": "3a6727e0-a0ec-43bf-9071-156addefecc8",
@@ -7283,7 +7486,7 @@
           "surname": "AbdulMuiz",
           "otherNames": "Baanu",
           "email": "muizbaanu@gmail.com",
-          "loginEmail": "2500@cooperative.local",
+          "loginEmail": "2500@cooperative.ng",
           "phone": "08072978792",
           "gender": "Male",
           "location": "Bida",
@@ -7314,7 +7517,7 @@
         },
         "reference": "REG-2026-000005",
         "reviewed_at": "2026-12-02T05:30:08.377819+01:00",
-        "reviewer_notes": "Approved by 1000@cooperative.local.",
+        "reviewer_notes": "Approved by 1000@cooperative.ng.",
         "status": "Approved",
         "updated_at": "2026-12-02T05:30:08.377884+01:00",
         "member_id": "277b4275-9a14-41d9-8bdd-8bb1ad1c418b",
@@ -7439,7 +7642,7 @@
         },
         "reference": "CS-2026-000003",
         "reviewed_at": "2026-12-01T03:08:19.349289+01:00",
-        "reviewer_notes": "Rejected by Gana Ibrahim. Reason: Testing",
+        "reviewer_notes": "Rejected by Gana Ibrahim. Reason: Incomplete application",
         "status": "Rejected",
         "updated_at": "2026-12-01T03:08:19.350913+01:00",
         "member_id": "3a6727e0-a0ec-43bf-9071-156addefecc8",
@@ -7487,7 +7690,7 @@
         },
         "reference": "CS-2026-000002",
         "reviewed_at": "2026-12-01T03:08:36.820114+01:00",
-        "reviewer_notes": "Rejected by Gana Ibrahim. Reason: Testing",
+        "reviewer_notes": "Rejected by Gana Ibrahim. Reason: Incomplete application",
         "status": "Rejected",
         "updated_at": "2026-12-01T03:08:36.821758+01:00",
         "member_id": "3a6727e0-a0ec-43bf-9071-156addefecc8",
@@ -7536,7 +7739,7 @@
           "paymentDetailsSubmittedAt": "2026-11-30T16:24:29.381260+00:00",
           "paymentConfirmedBy": "Gana Ibrahim",
           "paymentConfirmedAt": "2026-11-30T16:24:55.735292+00:00",
-          "fulfilledBy": "1221@cooperative.local",
+          "fulfilledBy": "1221@cooperative.ng",
           "fulfilledAt": "2026-11-30T17:41:07.047689+00:00"
         },
         "reference": "DP-2026-000001",
@@ -7594,7 +7797,7 @@
           "inventoryCost": "250000.00",
           "salesProfit": "25000.00",
           "fulfilled": true,
-          "fulfilledBy": "1221@cooperative.local",
+          "fulfilledBy": "1221@cooperative.ng",
           "fulfilledAt": "2026-11-30T12:00:10.394716+00:00",
           "pickedUpAt": "2026-11-30T12:00:10.394716+00:00"
         },
@@ -7944,7 +8147,7 @@
           "amount": 50000000,
           "purpose": "Monthly Savings — Into my savings account",
           "depositTo": "monthly-savings",
-          "bankReference": "TRF-Demo",
+          "bankReference": "TRF-20261129-0417",
           "bankName": "Jaiz Bank",
           "confirmedAmount": "50000000.00",
           "journalEntryNo": "DEP-2026-0001",
@@ -7952,7 +8155,7 @@
         },
         "reference": "DD-2026-000002",
         "reviewed_at": "2026-11-29T03:11:50.121299+01:00",
-        "reviewer_notes": "Deposit verified and credited to monthly savings. Credited to 2011000 Wasiu Baanu — Monthly Savings. Stated purpose: \"Monthly Savings — Into my savings account\". If this is not savings, transfer it with a separate journal. purpose: Monthly Savings — Into my savings account · stated as monthly-savings · deposited 2026-11-29 · ref TRF-Demo · via Jaiz Bank",
+        "reviewer_notes": "Deposit verified and credited to monthly savings. Credited to 2011000 Wasiu Baanu — Monthly Savings. Stated purpose: \"Monthly Savings — Into my savings account\". If this is not savings, transfer it with a separate journal. purpose: Monthly Savings — Into my savings account · stated as monthly-savings · deposited 2026-11-29 · ref TRF-20261129-0417 · via Jaiz Bank",
         "status": "Fulfilled",
         "updated_at": "2026-11-29T03:11:50.121672+01:00",
         "member_id": "d1903b48-0841-4c21-89e4-09136512d49f",
@@ -8046,7 +8249,7 @@
             {
               "id": "c-1795879557068",
               "userId": "4",
-              "userName": "1221@cooperative.local",
+              "userName": "1221@cooperative.ng",
               "date": "2026-11-28",
               "text": "Approved.",
               "action": "approved"
@@ -8092,7 +8295,7 @@
             {
               "id": "c-1795879561446",
               "userId": "4",
-              "userName": "1221@cooperative.local",
+              "userName": "1221@cooperative.ng",
               "date": "2026-11-28",
               "text": "Approved.",
               "action": "approved"
@@ -8138,7 +8341,7 @@
             {
               "id": "c-1795879566069",
               "userId": "4",
-              "userName": "1221@cooperative.local",
+              "userName": "1221@cooperative.ng",
               "date": "2026-11-28",
               "text": "Approved.",
               "action": "approved"
@@ -8184,7 +8387,7 @@
             {
               "id": "c-1795879615193",
               "userId": "3",
-              "userName": "1234@cooperative.local",
+              "userName": "1234@cooperative.ng",
               "date": "2026-11-28",
               "text": "Approved.",
               "action": "approved"
@@ -8250,7 +8453,7 @@
           "amount": 50000,
           "purpose": "Monthly Savings",
           "depositTo": "monthly-savings",
-          "bankReference": "TESTREF",
+          "bankReference": "COOP-REG-2026",
           "bankName": "Jaiz Bank",
           "confirmedAmount": "50000.00",
           "journalEntryNo": "DEP-2026-0001",
@@ -8258,7 +8461,7 @@
         },
         "reference": "DD-2026-000001",
         "reviewed_at": "2026-10-28T12:19:13.645589+01:00",
-        "reviewer_notes": "Deposit verified and credited to monthly savings. Credited to 2011221 Gana Ibrahim — Monthly Savings. Stated purpose: \"Monthly Savings\". If this is not savings, transfer it with a separate journal. purpose: Monthly Savings · stated as monthly-savings · deposited 2026-10-28 · ref TESTREF · via Jaiz Bank",
+        "reviewer_notes": "Deposit verified and credited to monthly savings. Credited to 2011221 Gana Ibrahim — Monthly Savings. Stated purpose: \"Monthly Savings\". If this is not savings, transfer it with a separate journal. purpose: Monthly Savings · stated as monthly-savings · deposited 2026-10-28 · ref COOP-REG-2026 · via Jaiz Bank",
         "status": "Fulfilled",
         "updated_at": "2026-10-28T12:19:13.645713+01:00",
         "member_id": "b5c4cfd0-ada2-467a-8c57-1630a2034948",
@@ -8309,7 +8512,7 @@
           "surname": "sdgdg",
           "otherNames": "",
           "email": "dsgsdgd@gmail.cet",
-          "loginEmail": "1440@cooperative.local",
+          "loginEmail": "1440@cooperative.ng",
           "phone": "11335355353",
           "gender": "Male",
           "location": "55",
@@ -8341,7 +8544,7 @@
         },
         "reference": "REG-2026-000004",
         "reviewed_at": "2026-10-28T11:19:52.554601+01:00",
-        "reviewer_notes": "Rejected by Gana Ibrahim. Reason: TEsting",
+        "reviewer_notes": "Rejected by Gana Ibrahim. Reason: Incomplete application",
         "status": "Rejected",
         "updated_at": "2026-11-29T14:39:39.923209+01:00",
         "member_id": null,
@@ -8361,7 +8564,7 @@
           "surname": "Wasiu",
           "otherNames": "Baanu",
           "email": "baanuwasiu@gmail.com",
-          "loginEmail": "1000@cooperative.local",
+          "loginEmail": "1000@cooperative.ng",
           "phone": "08031560865",
           "gender": "Male",
           "location": "Ibadan",
@@ -8388,7 +8591,7 @@
             "relationship": "Child"
           },
           "membershipFeePaid": true,
-          "paymentReference": "TESTREF"
+          "paymentReference": "COOP-REG-2026"
         },
         "reference": "REG-2026-000003",
         "reviewed_at": "2026-10-28T10:13:27.129448+01:00",
@@ -8412,7 +8615,7 @@
           "surname": "Gana",
           "otherNames": "Ibrahim",
           "email": "ibrogana07@gmail.com",
-          "loginEmail": "1221@cooperative.local",
+          "loginEmail": "1221@cooperative.ng",
           "phone": "07012365458",
           "gender": "Male",
           "location": "Minna",
@@ -8440,7 +8643,7 @@
             "relationship": "Spouse"
           },
           "membershipFeePaid": true,
-          "paymentReference": "TESTREF"
+          "paymentReference": "COOP-REG-2026"
         },
         "reference": "REG-2026-000002",
         "reviewed_at": "2026-10-27T15:21:24.737728+01:00",
@@ -8464,7 +8667,7 @@
           "surname": "Nafiu",
           "otherNames": "Fatima",
           "email": "fatimabaanu5555@gmail.com",
-          "loginEmail": "1234@cooperative.local",
+          "loginEmail": "1234@cooperative.ng",
           "phone": "08167827707",
           "gender": "Male",
           "location": "Ipapo",
@@ -8491,7 +8694,7 @@
             "relationship": "Spouse"
           },
           "membershipFeePaid": true,
-          "paymentReference": "TEST-Receipt"
+          "paymentReference": "COOP-REG-1234"
         },
         "reference": "REG-2026-000001",
         "reviewed_at": "2026-10-27T14:38:41.485380+01:00",
@@ -9340,7 +9543,7 @@
       {
         "id": "a7385c74-1b70-4709-80e4-e181858f1d92",
         "action": "CreditSales.reversed",
-        "actor_name": "1221@cooperative.local",
+        "actor_name": "1221@cooperative.ng",
         "created_at": "2026-12-03T14:39:25.923935+01:00",
         "entity_id": "9b81bfad-a712-4ba2-94cd-9018615ca54b",
         "entity_type": "request",
@@ -10308,7 +10511,7 @@
           "amount": "200000.00",
           "description": "",
           "journal_entry_no": "SWL-2026-0002",
-          "recorded_by": "1221@cooperative.local",
+          "recorded_by": "1221@cooperative.ng",
           "created_at": "2026-12-16T11:51:16.757632+00:00"
         },
         {
@@ -10320,7 +10523,7 @@
           "amount": "420000.00",
           "description": "",
           "journal_entry_no": "SWL-2026-0001",
-          "recorded_by": "1221@cooperative.local",
+          "recorded_by": "1221@cooperative.ng",
           "created_at": "2026-12-16T11:38:12.361180+00:00"
         }
       ],
@@ -11445,53 +11648,6 @@
         "expiredAt": "2026-12-03T13:35:46.521234+00:00"
       }
     },
-    "/api/v1/shop/orders/7294bacd-7204-4c7c-89be-575422cd3a5e/": {
-      "id": "7294bacd-7204-4c7c-89be-575422cd3a5e",
-      "reference": "DP-2026-000001",
-      "status": "Fulfilled",
-      "amount": 2805000.0,
-      "created_at": "2026-11-30T15:34:55.665180+00:00",
-      "reviewed_at": "2026-11-30T17:41:07.047748+00:00",
-      "reviewer_notes": "Payment details submitted by customer; awaiting staff confirmation.",
-      "payload": {
-        "requesterName": "Baanu Wasiu",
-        "email": "baanuwasiu@gmail.com",
-        "phone": "08031560865",
-        "items": [
-          {
-            "productId": "fed2fd41-d954-46e7-a4f6-236e2990fb4a",
-            "productName": "HP Laptops",
-            "sku": "SKU-1002",
-            "quantity": 1,
-            "unitPrice": 2750000.0,
-            "totalAmount": 2750000.0
-          },
-          {
-            "productId": "1743dba9-90ac-48c6-b6b1-7a8f8a659d90",
-            "productName": "Premium Gold Rice 50kg",
-            "sku": "SKU-1001",
-            "quantity": 1,
-            "unitPrice": 55000.0,
-            "totalAmount": 55000.0
-          }
-        ],
-        "totalAmount": "2805000.00",
-        "paymentConfirmed": true,
-        "fulfilled": true,
-        "reservationHours": 24,
-        "paymentDueAt": "2026-12-01T15:34:55.664388+00:00",
-        "approvalNumber": "APR-2026-0001",
-        "paymentReference": "trtee",
-        "paymentPayerBank": "Access",
-        "paymentPayerName": "Baanu Wasiu",
-        "paymentDate": "2026-11-01",
-        "paymentDetailsSubmittedAt": "2026-11-30T16:24:29.381260+00:00",
-        "paymentConfirmedBy": "Gana Ibrahim",
-        "paymentConfirmedAt": "2026-11-30T16:24:55.735292+00:00",
-        "fulfilledBy": "1221@cooperative.local",
-        "fulfilledAt": "2026-11-30T17:41:07.047689+00:00"
-      }
-    },
     "/api/v1/shop/orders/APR-2026-0001/": {
       "id": "7294bacd-7204-4c7c-89be-575422cd3a5e",
       "reference": "DP-2026-000001",
@@ -11535,7 +11691,54 @@
         "paymentDetailsSubmittedAt": "2026-11-30T16:24:29.381260+00:00",
         "paymentConfirmedBy": "Gana Ibrahim",
         "paymentConfirmedAt": "2026-11-30T16:24:55.735292+00:00",
-        "fulfilledBy": "1221@cooperative.local",
+        "fulfilledBy": "1221@cooperative.ng",
+        "fulfilledAt": "2026-11-30T17:41:07.047689+00:00"
+      }
+    },
+    "/api/v1/shop/orders/7294bacd-7204-4c7c-89be-575422cd3a5e/": {
+      "id": "7294bacd-7204-4c7c-89be-575422cd3a5e",
+      "reference": "DP-2026-000001",
+      "status": "Fulfilled",
+      "amount": 2805000.0,
+      "created_at": "2026-11-30T15:34:55.665180+00:00",
+      "reviewed_at": "2026-11-30T17:41:07.047748+00:00",
+      "reviewer_notes": "Payment details submitted by customer; awaiting staff confirmation.",
+      "payload": {
+        "requesterName": "Baanu Wasiu",
+        "email": "baanuwasiu@gmail.com",
+        "phone": "08031560865",
+        "items": [
+          {
+            "productId": "fed2fd41-d954-46e7-a4f6-236e2990fb4a",
+            "productName": "HP Laptops",
+            "sku": "SKU-1002",
+            "quantity": 1,
+            "unitPrice": 2750000.0,
+            "totalAmount": 2750000.0
+          },
+          {
+            "productId": "1743dba9-90ac-48c6-b6b1-7a8f8a659d90",
+            "productName": "Premium Gold Rice 50kg",
+            "sku": "SKU-1001",
+            "quantity": 1,
+            "unitPrice": 55000.0,
+            "totalAmount": 55000.0
+          }
+        ],
+        "totalAmount": "2805000.00",
+        "paymentConfirmed": true,
+        "fulfilled": true,
+        "reservationHours": 24,
+        "paymentDueAt": "2026-12-01T15:34:55.664388+00:00",
+        "approvalNumber": "APR-2026-0001",
+        "paymentReference": "trtee",
+        "paymentPayerBank": "Access",
+        "paymentPayerName": "Baanu Wasiu",
+        "paymentDate": "2026-11-01",
+        "paymentDetailsSubmittedAt": "2026-11-30T16:24:29.381260+00:00",
+        "paymentConfirmedBy": "Gana Ibrahim",
+        "paymentConfirmedAt": "2026-11-30T16:24:55.735292+00:00",
+        "fulfilledBy": "1221@cooperative.ng",
         "fulfilledAt": "2026-11-30T17:41:07.047689+00:00"
       }
     },
@@ -11582,7 +11785,7 @@
         "paymentDetailsSubmittedAt": "2026-11-30T16:24:29.381260+00:00",
         "paymentConfirmedBy": "Gana Ibrahim",
         "paymentConfirmedAt": "2026-11-30T16:24:55.735292+00:00",
-        "fulfilledBy": "1221@cooperative.local",
+        "fulfilledBy": "1221@cooperative.ng",
         "fulfilledAt": "2026-11-30T17:41:07.047689+00:00"
       }
     },
@@ -11787,6 +11990,9 @@
       "cooperative_name": "Cooperative Limited",
       "would_buy": "yes",
       "would_buy_display": "Yes",
+      "vendor_status": "",
+      "vendor_status_display": "",
+      "vendor_offer": "",
       "comment": "",
       "items": [
         "Solar panel"

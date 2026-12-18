@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, Apple, ArrowRight, Download, Eye, EyeOff, ShoppingBag, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, Eye, EyeOff, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import {
@@ -29,7 +29,6 @@ const LandingInner = () => {
   const [shoppingNotice, setShoppingNotice] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
-  const [downloadOpen, setDownloadOpen] = useState(false);
   const [supportEmail, setSupportEmail] = useState("");
   const { login } = useMemberAuth();
   const { loadingNavigate } = useLoading();
@@ -247,13 +246,6 @@ const LandingInner = () => {
             </div>
 
             <div className="mt-5 flex justify-center lg:justify-start">
-              <button
-                type="button"
-                onClick={() => setDownloadOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white shadow-sm backdrop-blur-sm transition hover:bg-white/20"
-              >
-                <Download className="h-3.5 w-3.5" /> Download the Mobile App
-              </button>
             </div>
 
             <div className="mt-4 max-w-md">{shoppingNoticeBanner}</div>
@@ -290,32 +282,6 @@ const LandingInner = () => {
             </DialogDescription>
           </DialogHeader>
           <div className="auth-dark">{signInForm}</div>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={downloadOpen} onOpenChange={setDownloadOpen}>
-        <DialogContent className="w-[calc(100vw-2rem)] max-w-sm rounded-2xl">
-          <DialogHeader>
-            <DialogTitle>Download the Mobile App</DialogTitle>
-            <DialogDescription>Choose your device. The download links will be available at launch.</DialogDescription>
-          </DialogHeader>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#3DDC84] px-3 text-sm font-bold text-[#073042] transition hover:brightness-105"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-                <path d="M17.6 9.48l1.84-3.18a.55.55 0 0 0-.22-.75.55.55 0 0 0-.75.22l-1.86 3.22A11.42 11.42 0 0 0 12 8.2c-1.68 0-3.27.3-4.74.84L5.4 5.72a.55.55 0 0 0-.75-.22.55.55 0 0 0-.22.75l1.84 3.18A10.19 10.19 0 0 0 2 18h20a10.19 10.19 0 0 0-4.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
-              </svg>
-              Android
-            </button>
-            <button
-              type="button"
-              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-black px-3 text-sm font-bold text-white transition hover:bg-black/90"
-            >
-              <Apple className="h-5 w-5" /> iOS
-            </button>
-          </div>
         </DialogContent>
       </Dialog>
 

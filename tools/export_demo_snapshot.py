@@ -122,7 +122,13 @@ def transform(value):
         value = value.replace("http://127.0.0.1:8000/media/", "/media/")
         value = value.replace("http://localhost:8000/media/", "/media/")
         value = re.sub(r"https?://[^/\s]+/media/", "/media/", value)
-        value = value.replace("cmsmcs.local", "cooperative.local")
+        value = value.replace("cmsmcs.local", "cooperative.ng")
+        value = value.replace("TRF-Demo", "TRF-20261129-0417")
+        value = value.replace("TRSFAKE", "TRF-20261128-0093")
+        value = value.replace("TESTREF", "COOP-REG-2026")
+        value = value.replace("TEST-Receipt", "COOP-REG-1234")
+        value = value.replace("Reason: Testing", "Reason: Incomplete application")
+        value = value.replace("Reason: TEsting", "Reason: Incomplete application")
         value = value.replace("CMSMCS", "Cooperative Limited")
         value = value.replace("CAC Muslim Staff Multipurpose Cooperative Society Ltd.", "Cooperative Limited")
         value = value.replace("CAC Muslim Staff Multipurpose Cooperative Society Ltd", "Cooperative Limited")
@@ -284,6 +290,9 @@ for row in MarketSurveyResponse.objects.prefetch_related("items").all():
             "cooperative_name": row.cooperative_name,
             "would_buy": row.would_buy,
             "would_buy_display": row.get_would_buy_display(),
+            "vendor_status": row.vendor_status,
+            "vendor_status_display": row.get_vendor_status_display(),
+            "vendor_offer": row.vendor_offer,
             "comment": row.comment,
             "items": [item.item_name for item in row.items.all()],
             "created_at": row.created_at.isoformat(),
@@ -295,16 +304,205 @@ for row in MarketSurveyResponse.objects.prefetch_related("items").all():
 for setting in tables.get("app_settings", []):
     setting["organisation_name"] = "Cooperative Limited"
     setting["organisation_full_name"] = "Cooperative Limited"
-    setting["admin_email"] = "admin@cooperative.example"
-    setting["sales_email"] = "sales@cooperative.example"
-    setting["loans_email"] = "loans@cooperative.example"
+    setting["admin_email"] = "admin@cooperative.ng"
+    setting["sales_email"] = "sales@cooperative.ng"
+    setting["loans_email"] = "loans@cooperative.ng"
     setting["receiving_account_name"] = "Cooperative Limited"
 
+# A pending application for the admin registration queue, and a seeded member
+# awaiting reactivation. These are demo-only test profiles injected after export.
+timestamp = datetime.now().astimezone().replace(microsecond=0).isoformat()
+used_staff_ids = {str(member.get("staff_id")) for member in tables["members"]}
+used_staff_ids.update(
+    str((request.get("payload") or {}).get("staffId") or "")
+    for request in tables["requests"]
+)
+
+
+def next_staff_id(preferred: str) -> str:
+    if preferred not in used_staff_ids:
+        used_staff_ids.add(preferred)
+        return preferred
+    for candidate in range(9000, 10000):
+        value = str(candidate)
+        if value not in used_staff_ids:
+            used_staff_ids.add(value)
+            return value
+    raise RuntimeError("No unused four-digit Staff ID available for demo profiles")
+
+
+def next_reference(kind: str, prefix: str) -> str:
+    year = date.today().year
+    start = f"{prefix}-{year}-"
+    numbers = []
+    for request in tables["requests"]:
+        if request.get("kind") != kind:
+            continue
+        reference = str(request.get("reference") or "")
+        if not reference.startswith(start):
+            continue
+        try:
+            numbers.append(int(reference[len(start):]))
+        except ValueError:
+            continue
+    return f"{start}{(max(numbers) if numbers else 0) + 1:06d}"
+
+
+migrated_staff_id = next_staff_id("3101")
+new_applicant_staff_id = next_staff_id("3102")
+migrated_user_id = max(int(user["id"]) for user in users) + 1
+migrated_member_id = str(uuid.uuid5(uuid.NAMESPACE_URL, "cooperative.ng/member/3101"))
+
+users.append(
+    {
+        "id": migrated_user_id,
+        "username": f"{migrated_staff_id}@cooperative.ng",
+        "email": f"{migrated_staff_id}@cooperative.ng",
+        "first_name": "",
+        "last_name": "",
+        "is_staff": False,
+        "is_superuser": False,
+        "groups": ["member"],
+        "password": uuid.uuid4().hex + "!9",
+    }
+)
+
+tables["user_roles"].append(
+    {
+        "id": str(uuid.uuid5(uuid.NAMESPACE_URL, "cooperative.ng/role/3101/member")),
+        "username": f"{migrated_staff_id}@cooperative.ng",
+        "user_email": f"{migrated_staff_id}@cooperative.ng",
+        "user_first_name": "",
+        "user_last_name": "",
+        "expires_at": None,
+        "granted_at": timestamp,
+        "role": "member",
+        "user_id": migrated_user_id,
+    }
+)
+
+member_template = next(
+    (member for member in tables["members"] if str(member.get("staff_id")) == "1111"),
+    tables["members"][0],
+)
+migrated_member = {
+    **member_template,
+    "id": migrated_member_id,
+    "staff_id": migrated_staff_id,
+    "surname": "Adewale",
+    "other_names": "Samuel",
+    "email": "samuel.adewale@gmail.com",
+    "phone": "08034567892",
+    "phone_e164": "08034567892",
+    "gender": "Male",
+    "location": "Oyo",
+    "status": "Migrated",
+    "is_seeded": True,
+    "user_id": migrated_user_id,
+    "monthly_savings": "15000.00",
+    "target_savings_date": "2027-12-31",
+    "target_savings_tranche1": "5000.00",
+    "target_savings_tranche2": "0.00",
+    "photo_url": None,
+    "claim_failed_attempts": 0,
+    "claim_locked_until": None,
+    "profile_completed_at": None,
+    "next_of_kin_name": "Ada Adewale",
+    "next_of_kin_relationship": "Spouse",
+    "next_of_kin_phone": "08034567893",
+    "notes": "Brought forward from the previous system; awaiting first-login reactivation.",
+    "created_at": timestamp,
+    "date_joined": timestamp,
+    "updated_at": timestamp,
+}
+tables["members"].append(migrated_member)
+
+for ledger_type, label, opening in [
+    ("regular_loans", "Regular Loans", 0),
+    ("special_loans", "Special Loans", 0),
+    ("ram_loans", "Ram Loans", 0),
+    ("credit_sales", "Credit Purchase", 0),
+    ("monthly_savings", "Monthly Savings", 150000),
+    ("target_savings", "Target Savings", 40000),
+]:
+    account_template = next(
+        (
+            account
+            for account in tables["accounts"]
+            if account.get("linked_ledger_type") == ledger_type and account.get("member_id")
+        ),
+        None,
+    )
+    if account_template is None:
+        continue
+    tables["accounts"].append(
+        {
+            **account_template,
+            "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"cooperative.ng/account/3101/{ledger_type}")),
+            "code": f"{str(account_template['code'])[:3]}{migrated_staff_id}",
+            "name": f"Samuel Adewale \u2014 {label}",
+            "opening_balance": f"{opening:.2f}",
+            "member_id": migrated_member_id,
+            "created_at": timestamp,
+            "updated_at": timestamp,
+        }
+    )
+
+tables["requests"].insert(
+    0,
+    {
+        "id": str(uuid.uuid5(uuid.NAMESPACE_URL, "cooperative.ng/request/pending-registration")),
+        "payment_status": None,
+        "payment_no": None,
+        "amount": None,
+        "created_at": timestamp,
+        "kind": "Registration",
+        "payload": {
+            "staffId": new_applicant_staff_id,
+            "fullName": "Daniel Okafor",
+            "surname": "Okafor",
+            "otherNames": "Daniel",
+            "email": "daniel.okafor@gmail.com",
+            "loginEmail": f"{new_applicant_staff_id}@cooperative.ng",
+            "password": "Member2026",
+            "phone": "08034567890",
+            "gender": "Male",
+            "location": "Ibadan",
+            "imageUrl": "/media/uploads/member-photos/2026/11/f86ac8584f3648998a392b0060628883.jpg",
+            "savingsTranche": {
+                "tranche1": {"enabled": True, "amount": 25000},
+                "tranche2": {"enabled": False, "amount": 0},
+                "targetSavings": {
+                    "enabled": True,
+                    "targetDate": "2027-12-31",
+                    "tranche1Amount": 5000,
+                    "tranche2Amount": 0,
+                },
+            },
+            "nextOfKin": {
+                "name": "Ngozi Okafor",
+                "relationship": "Spouse",
+                "phone": "08034567891",
+                "email": "",
+            },
+            "membershipFeePaid": True,
+            "paymentReference": f"COOP-{new_applicant_staff_id}",
+        },
+        "reference": next_reference("Registration", "REG"),
+        "reviewed_at": None,
+        "reviewer_notes": None,
+        "status": "Pending",
+        "updated_at": timestamp,
+        "member_id": None,
+        "reviewed_by": None,
+        "submitted_by": None,
+    },
+)
+
 snapshot = {
-    "version": 1,
+    "version": 3,
     "exported_at": date.today().isoformat(),
     "cooperative_name": "Cooperative Limited",
-    "demo_password": "demo",
     "users": users,
     "tables": transform(tables),
     "fixtures": transform(fixtures),

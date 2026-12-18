@@ -119,6 +119,13 @@ export async function addFeedbackReply(
 
 export type MarketSurveyWouldBuy = "yes" | "maybe" | "no";
 
+export type MarketSurveyVendorStatus =
+  | "not_vendor"
+  | "own_coop"
+  | "other_coops"
+  | "both"
+  | "not_interested";
+
 export type MarketSurveyMember = {
   staff_id: string;
   name: string;
@@ -135,6 +142,9 @@ export type MarketSurveyResponse = {
   cooperative_name: string;
   would_buy: MarketSurveyWouldBuy;
   would_buy_display: string;
+  vendor_status: MarketSurveyVendorStatus | "";
+  vendor_status_display: string;
+  vendor_offer: string;
   comment: string;
   items: string[];
   created_at: string;
@@ -150,6 +160,8 @@ export type MarketSurveyState = {
 export type MarketSurveySubmission = {
   items: string[];
   would_buy: MarketSurveyWouldBuy;
+  vendor_status: MarketSurveyVendorStatus;
+  vendor_offer?: string;
   comment?: string;
 };
 
@@ -161,6 +173,25 @@ export const MARKET_SURVEY_WOULD_BUY_LABELS: Record<
   maybe: "Maybe",
   no: "No",
 };
+
+export const MARKET_SURVEY_VENDOR_STATUSES: {
+  value: MarketSurveyVendorStatus;
+  label: string;
+}[] = [
+  { value: "not_vendor", label: "I am not a vendor" },
+  { value: "own_coop", label: "Yes — my cooperative's members" },
+  { value: "other_coops", label: "Yes — other cooperatives' members" },
+  { value: "both", label: "Yes — both" },
+  { value: "not_interested", label: "I am a vendor, but not interested" },
+];
+
+export const MARKET_SURVEY_VENDOR_LABELS: Record<
+  MarketSurveyVendorStatus,
+  string
+> = MARKET_SURVEY_VENDOR_STATUSES.reduce(
+  (acc, item) => ({ ...acc, [item.value]: item.label }),
+  {} as Record<MarketSurveyVendorStatus, string>,
+);
 
 export async function getMarketSurveyState(): Promise<MarketSurveyState> {
   return apiRequest<MarketSurveyState>("/v1/market-survey/");
@@ -204,6 +235,15 @@ export type MarketSurveyInsight = {
     yes: number;
     maybe: number;
     no: number;
+  };
+  vendors: {
+    interested: number;
+    not_vendor: number;
+    own_coop: number;
+    other_coops: number;
+    both: number;
+    not_interested: number;
+    not_answered: number;
   };
   abuja: {
     inside: number;

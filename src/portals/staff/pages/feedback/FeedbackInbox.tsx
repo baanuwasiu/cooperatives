@@ -53,6 +53,7 @@ import {
   getMarketSurveyInsights,
   listAllFeedback,
   listMarketSurveyResponses,
+  MARKET_SURVEY_VENDOR_LABELS,
   MARKET_SURVEY_WOULD_BUY_LABELS,
   updateFeedbackStatus,
   type FeedbackCategory,
@@ -233,6 +234,10 @@ export default function FeedbackInbox() {
         Location: response.location,
         Abuja: response.is_abuja ? "Yes" : "No",
         "Would buy": MARKET_SURVEY_WOULD_BUY_LABELS[response.would_buy],
+        "Vendor status": response.vendor_status
+          ? MARKET_SURVEY_VENDOR_LABELS[response.vendor_status]
+          : "Not answered",
+        "Vendor offer": response.vendor_offer || "",
         Items: response.items.join("; "),
         Comment: response.comment,
         "Submitted at": format(new Date(response.created_at), "yyyy-MM-dd HH:mm"),
@@ -404,7 +409,7 @@ export default function FeedbackInbox() {
             </div>
 
             {insights && (
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 <Card>
                   <CardContent className="p-4">
                     <p className="text-xs text-muted-foreground">Responses</p>
@@ -431,6 +436,20 @@ export default function FeedbackInbox() {
                     <p className="mt-1 text-2xl font-bold">{insights.abuja.inside}</p>
                     <p className="mt-1 text-[11px] text-muted-foreground">
                       {insights.abuja.outside} outside Abuja
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-muted-foreground">Vendor interest</p>
+                    <p className="mt-1 text-2xl font-bold text-amber-600">
+                      {insights.vendors.interested}
+                    </p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      Own {insights.vendors.own_coop} · Other {insights.vendors.other_coops} · Both {insights.vendors.both}
+                    </p>
+                    <p className="mt-0.5 text-[10px] text-muted-foreground">
+                      Not a vendor {insights.vendors.not_vendor} · Not answered {insights.vendors.not_answered}
                     </p>
                   </CardContent>
                 </Card>
@@ -559,12 +578,22 @@ export default function FeedbackInbox() {
                           </Badge>
                         </div>
                         <div className="mt-2 flex flex-wrap gap-1.5">
+                          {response.vendor_status && (
+                            <Badge variant="outline" className="text-[10px]">
+                              {MARKET_SURVEY_VENDOR_LABELS[response.vendor_status]}
+                            </Badge>
+                          )}
                           {response.items.map((item, index) => (
                             <Badge key={`${response.id}-${index}`} variant="secondary">
                               {item}
                             </Badge>
                           ))}
                         </div>
+                        {response.vendor_status === "not_vendor" ? null : response.vendor_offer ? (
+                          <p className="mt-2 text-xs text-muted-foreground">
+                            Sells: {response.vendor_offer}
+                          </p>
+                        ) : null}
                         {response.comment && (
                           <p className="mt-2 whitespace-pre-wrap text-xs text-muted-foreground">
                             {response.comment}

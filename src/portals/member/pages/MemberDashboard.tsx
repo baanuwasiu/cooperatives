@@ -151,7 +151,7 @@ const MemberDashboard = () => {
     },
     { label: "Balance Offset", desc: "Apply savings to loans", icon: ArrowRightLeft, path: "/members/balance-offset" },
     { label: "Profile", desc: "Your personal details", icon: User, path: "/members/profile" },
-    { label: "Market Survey", desc: "Two questions on local buying", icon: Store, path: "/members/market-survey" },
+    { label: "Market Survey", desc: "Buying and vendor survey", icon: Store, path: "/members/market-survey" },
   ];
 
   return (

@@ -187,7 +187,7 @@ const NotFound = () => {
 
           {/* Help Text */}
           <div className="text-center mt-12 text-sm text-gray-400 animate-fade-in" style={{ animationDelay: "600ms" }}>
-            <p>Need assistance? Contact our support team at <a href="mailto:admin@cooperative.example" className="text-primary hover:underline">admin@cooperative.example</a></p>
+            <p>Need assistance? Contact our support team at <a href="mailto:admin@cooperative.ng" className="text-primary hover:underline">admin@cooperative.ng</a></p>
           </div>
         </div>
       </div>

@@ -56,7 +56,7 @@ export type RegistrationPayload = {
   surname: string;
   otherNames: string;
   email: string; // Correspondence email
-  loginEmail?: string; // {staffId}@cooperative.local (derived, informational)
+  loginEmail?: string; // {staffId}@cooperative.ng (derived, informational)
   password?: string; // Kept in payload until approval creates the auth user, then cleared.
   phone: string;
   gender: "Male" | "Female" | "";

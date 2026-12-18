@@ -225,7 +225,7 @@ export default function OrganisationPanel({ settings, banks, saving, onSave }: P
                       type="email"
                       value={(draft as any)[`${key}_email`] ?? ""}
                       onChange={(e) => setDraft((p) => ({ ...p, [`${key}_email`]: e.target.value || null }))}
-                      placeholder={`${key}@example.com`}
+                      placeholder={`${key}@cooperative.ng`}
                     />
                   </div>
                 </div>

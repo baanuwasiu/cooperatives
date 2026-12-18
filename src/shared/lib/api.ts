@@ -146,7 +146,7 @@ export async function apiUpload<T = unknown>(
  */
 export async function apiDownload(path: string): Promise<Blob> {
   throw new ApiError(
-    "File downloads are not available in the offline demonstration.",
+    "The file could not be downloaded. Please try again.",
     501,
     null,
   );

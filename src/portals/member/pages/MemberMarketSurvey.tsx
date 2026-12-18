@@ -16,10 +16,20 @@ import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { Textarea } from "@/shared/ui/textarea";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/ui/select";
+import {
   getMarketSurveyState,
+  MARKET_SURVEY_VENDOR_LABELS,
+  MARKET_SURVEY_VENDOR_STATUSES,
   MARKET_SURVEY_WOULD_BUY_LABELS,
   submitMarketSurvey,
   type MarketSurveyState,
+  type MarketSurveyVendorStatus,
   type MarketSurveyWouldBuy,
 } from "@/shared/services/feedback";
 import { cn } from "@/shared/lib/utils";
@@ -31,6 +41,8 @@ export default function MemberMarketSurvey() {
   const [state, setState] = useState<MarketSurveyState | null>(null);
   const [items, setItems] = useState<string[]>([""]);
   const [wouldBuy, setWouldBuy] = useState<MarketSurveyWouldBuy | "">("");
+  const [vendorStatus, setVendorStatus] = useState<MarketSurveyVendorStatus | "">("");
+  const [vendorOffer, setVendorOffer] = useState("");
   const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -46,6 +58,8 @@ export default function MemberMarketSurvey() {
         if (next.response) {
           setItems(next.response.items.length ? next.response.items : [""]);
           setWouldBuy(next.response.would_buy);
+          setVendorStatus(next.response.vendor_status ?? "");
+          setVendorOffer(next.response.vendor_offer ?? "");
           setComment(next.response.comment ?? "");
         }
         setError(null);
@@ -62,6 +76,10 @@ export default function MemberMarketSurvey() {
   }, []);
 
   const hasResponse = !!state?.response;
+  const isVendorInterested =
+    vendorStatus === "own_coop" ||
+    vendorStatus === "other_coops" ||
+    vendorStatus === "both";
 
   function setItem(index: number, value: string) {
     setItems((current) =>
@@ -92,12 +110,18 @@ export default function MemberMarketSurvey() {
       toast.error("Tell us whether you would have bought the item(s).");
       return;
     }
+    if (!vendorStatus) {
+      toast.error("Tell us whether you are a vendor or business owner.");
+      return;
+    }
 
     setSubmitting(true);
     try {
       const next = await submitMarketSurvey({
         items: cleanedItems,
         would_buy: wouldBuy,
+        vendor_status: vendorStatus,
+        vendor_offer: isVendorInterested ? vendorOffer.trim() : "",
         comment: comment.trim(),
       });
       setState(next);
@@ -145,7 +169,9 @@ export default function MemberMarketSurvey() {
               </span>
               <div>
                 <h1 className="text-lg font-semibold">Market Survey</h1>
-                <p className="text-xs opacity-70">Two questions · about a minute</p>
+                <p className="text-xs opacity-70">
+                  Two buying questions + a vendor option
+                </p>
               </div>
             </div>
             <p className="mt-4 text-sm leading-6 opacity-85">
@@ -273,6 +299,72 @@ export default function MemberMarketSurvey() {
                     ),
                   )}
                 </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="space-y-4 p-5">
+                <div>
+                  <h2 className="text-base font-semibold">
+                    3. Are you also a vendor or business owner?
+                  </h2>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    Members can also sell through the proposed marketplace. If you
+                    have goods or services to sell, tell us if you would like to
+                    sell to cooperative members on a credit-backed basis.
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="market-survey-vendor-status">
+                    Vendor option
+                  </Label>
+                  <Select
+                    value={vendorStatus}
+                    onValueChange={(value) =>
+                      setVendorStatus(value as MarketSurveyVendorStatus)
+                    }
+                  >
+                    <SelectTrigger id="market-survey-vendor-status">
+                      <SelectValue placeholder="Select an option" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {MARKET_SURVEY_VENDOR_STATUSES.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {isVendorInterested && (
+                  <div className="space-y-2">
+                    <Label
+                      htmlFor="market-survey-vendor-offer"
+                      className="text-sm font-medium"
+                    >
+                      What do you sell?{" "}
+                      <span className="font-normal text-muted-foreground">
+                        (optional)
+                      </span>
+                    </Label>
+                    <Textarea
+                      id="market-survey-vendor-offer"
+                      value={vendorOffer}
+                      onChange={(event) => setVendorOffer(event.target.value)}
+                      placeholder="e.g. solar panels, groceries, tailoring, transport"
+                      rows={3}
+                      maxLength={1000}
+                    />
+                  </div>
+                )}
+
+                {vendorStatus && (
+                  <p className="text-[11px] text-muted-foreground">
+                    Selected: {MARKET_SURVEY_VENDOR_LABELS[vendorStatus]}
+                  </p>
+                )}
               </CardContent>
             </Card>
 

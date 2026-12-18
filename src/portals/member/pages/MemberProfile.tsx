@@ -744,7 +744,7 @@ const MemberProfile = () => {
               <div className="space-y-1"><Label className="text-xs">Surname</Label><Input value={surname} onChange={(e) => setSurname(e.target.value)} /></div>
               <div className="space-y-1"><Label className="text-xs">Other Names</Label><Input value={otherNames} onChange={(e) => setOtherNames(e.target.value)} /></div>
             </div>
-            <div className="space-y-1"><Label className="text-xs">Correspondence Email</Label><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@work.example" /></div>
+            <div className="space-y-1"><Label className="text-xs">Correspondence Email</Label><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" /></div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1"><Label className="text-xs">Phone</Label><Input inputMode="numeric" maxLength={11} value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, ""))} /></div>
               <div className="space-y-1"><Label className="text-xs">Gender</Label><Select value={gender} onValueChange={(v) => setGender(v as any)}><SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger><SelectContent><SelectItem value="Male">Male</SelectItem><SelectItem value="Female">Female</SelectItem></SelectContent></Select></div>

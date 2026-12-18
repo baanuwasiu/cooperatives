@@ -168,7 +168,7 @@ export async function seedReturningMembers(
     let memberId: string | null = existing?.id ?? null;
     const createdNew = !existing;
     try {
-      const loginEmail = `${row.staffId}@cooperative.local`;
+      const loginEmail = `${row.staffId}@cooperative.ng`;
       if (!authUserId) {
         const { data: fnData, error: fnErr } = await supabase.functions.invoke(
           "create-member-auth-user",

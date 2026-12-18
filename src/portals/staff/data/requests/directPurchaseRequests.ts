@@ -93,7 +93,7 @@ export const initialDirectPurchaseRequests: DirectPurchaseRequest[] = [
   {
     id: 4,
     requesterName: "John Doe",
-    email: "johndoe@example.com",
+    email: "johndoe@cooperative.ng",
     phone: "09011223344",
     requestDate: "2026-03-07",
     status: "pending",

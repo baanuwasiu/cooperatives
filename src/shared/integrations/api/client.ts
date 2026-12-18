@@ -581,7 +581,7 @@ const auth = {
   /**
    * The member portal signs in with a 4-digit Staff ID.
    *
-   * The backend stores the login principal as `{staffId}@cooperative.local` (see
+   * The backend stores the login principal as `{staffId}@cooperative.ng` (see
    * `services/registration.py::_login_email`), and its `/api/auth/login/` serializer
    * expects `email` — sending only `staff_id` returns 400 "email: This field is
    * required", which looks like a failed login rather than a shape mismatch.
@@ -595,7 +595,7 @@ const auth = {
    */
   async signInWithStaffId({ staffId, password }: { staffId: string; password: string }) {
     const digits = String(staffId ?? "").replace(/\D/g, "");
-    const derivedEmail = digits ? `${digits.padStart(4, "0")}@cooperative.local` : "";
+    const derivedEmail = digits ? `${digits.padStart(4, "0")}@cooperative.ng` : "";
     try {
       const data = await apiRequest<{ access: string; refresh?: string }>(
         `${AUTH_PREFIX}/login/`,

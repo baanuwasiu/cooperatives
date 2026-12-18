@@ -265,7 +265,7 @@ export const initialLoanRequests: LoanRequest[] = [
     phone: "08056789012",
     loanType: "ram",
     requestedAmount: 80000,
-    purpose: "Sallah ram purchase",
+    purpose: "Festival purchase",
     requestDate: "2026-03-03",
     status: "pending",
     guarantor: { name: "Isa Danladi", memberId: "MEM-1029", phone: "08056789012", acceptanceStatus: "accepted" },

@@ -115,7 +115,7 @@ const MemberRegister = () => {
     return d.toISOString().split("T")[0];
   }, []);
 
-  const loginEmail = form.staffId ? `${form.staffId}@cooperative.local` : "";
+  const loginEmail = form.staffId ? `${form.staffId}@cooperative.ng` : "";
   const feeAmount = settings?.registration_fee ?? 5000;
 
   /* ---------- Validation per step ---------- */
@@ -503,7 +503,7 @@ const MemberRegister = () => {
               <Card className="border-0 shadow-md rounded-2xl">
                 <CardContent className="p-6 space-y-4">
                   <Field label="Full Name *"><Input value={form.fullName} onChange={(e) => set("fullName", e.target.value)} placeholder="Your full name" className={inputCls} /></Field>
-                  <Field label="Correspondence Email *"><Input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="email@example.com" className={inputCls} /></Field>
+                  <Field label="Correspondence Email *"><Input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@email.com" className={inputCls} /></Field>
                   <Field label="Phone *">
                     <Input value={form.phone} onChange={(e) => set("phone", phoneOnly(e.target.value))} placeholder="08012345678" className={inputCls} inputMode="numeric" maxLength={11} />
                     {form.phone.length > 0 && form.phone.length < 11 && <p className="text-[10px] text-muted-foreground mt-1">{form.phone.length}/11 digits</p>}
@@ -585,7 +585,7 @@ const MemberRegister = () => {
                     </Select>
                   </Field>
                   <Field label="Phone *"><Input value={form.nokPhone} onChange={(e) => set("nokPhone", phoneOnly(e.target.value))} placeholder="08012345678" className={inputCls} inputMode="numeric" maxLength={11} /></Field>
-                  <Field label="Email"><Input type="email" value={form.nokEmail} onChange={(e) => set("nokEmail", e.target.value)} placeholder="email@example.com" className={inputCls} /></Field>
+                  <Field label="Email"><Input type="email" value={form.nokEmail} onChange={(e) => set("nokEmail", e.target.value)} placeholder="name@email.com" className={inputCls} /></Field>
                 </CardContent>
               </Card>
             )}
